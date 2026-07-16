@@ -1,0 +1,126 @@
+# dig811-os .gitignore
+# started this 2019, half these entries are from incidents. you know who you are.
+
+# --- env / secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yml
+secrets.yaml
+config/local.yml
+# TODO: remind Priya to STOP committing her .env.staging file, third time this month
+
+# --- build artifacts ---
+dist/
+build/
+out/
+bin/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.dll
+target/
+
+# --- compiled frontend junk ---
+.next/
+.nuxt/
+.svelte-kit/
+public/build/
+public/dist/
+
+# --- node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.yarn/cache
+.yarn/unplugged
+package-lock.json
+# ^ un-comment if we switch back to yarn, see JIRA-3341
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+.eggs/
+pip-wheel-metadata/
+
+# --- crew routing cache — DO NOT COMMIT these, sie enthalten echte Leitungsdaten ---
+crew_cache/
+.crew_routing_cache/
+routing_cache*.json
+local_cache/
+cache/
+*.cache
+dispatch_local/
+# кэш маршрутизации бригад — не коммитить никогда
+
+# --- locator map tiles (too big, also licensed) ---
+tiles/
+map_tiles/
+*.mbtiles
+*.pbf
+
+# --- logs ---
+logs/
+*.log
+log/
+*.log.*
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# --- editor stuff ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+
+# --- test artifacts ---
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+test-results/
+junit.xml
+
+# --- terraform (we use it for the 811 API gateway infra, don't ask) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+
+# --- misc ---
+*.bak
+*.tmp
+*.orig
+.scratch/
+scratch/
+notes/
+# ^ notes/ is gitignored but mine are in there, c'est la vie
+tmp/
